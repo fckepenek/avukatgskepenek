@@ -46,20 +46,20 @@ nav .tel:hover{color:var(--deep);filter:brightness(1.1)}
 @media(max-width:720px){nav a:not(.tel){display:none}.brand{font-size:1.1rem}}
 
 /* hero: the logo is the memorable element */
-/* .hero{position:relative;text-align:center;padding:3.5rem 0 4.5rem;
+ .hero{position:relative;text-align:center;padding:3.5rem 0 4.5rem;
   background:
-   radial-gradient(ellipse 70% 60% at 50% 30%,var(--teal-2) 0%,transparent 70%),
+   /* radial-gradient(ellipse 70% 60% at 50% 30%,var(--teal-2) 0%,transparent 70%),
    radial-gradient(ellipse 50% 80% at 0% 100%,rgba(11,77,80,.7),transparent 70%),
-   radial-gradient(ellipse 50% 80% at 100% 100%,rgba(11,77,80,.7),transparent 70%),
+   radial-gradient(ellipse 50% 80% at 100% 100%,rgba(11,77,80,.7),transparent 70%),*/
    var(--deep)}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;border:2px solid transparent;border-top-color:var(--gold-lo);opacity:.7;pointer-events:none}
 .hero::before{width:900px;height:900px;left:-560px;top:-330px;transform:rotate(-20deg)}
 .hero::after{width:700px;height:700px;right:-460px;bottom:-420px;transform:rotate(150deg)}
 .logo-frame{position:relative;width:min(560px,92%);aspect-ratio:1080/650;margin:0 auto;overflow:hidden;
-  -webkit-mask-image:radial-gradient(ellipse 52% 55% at 50% 50%,#000 70%,transparent 100%);
-  mask-image:radial-gradient(ellipse 52% 55% at 50% 50%,#000 70%,transparent 100%)}
+  /*-webkit-mask-image:radial-gradient(ellipse 52% 55% at 50% 50%,#000 70%,transparent 100%);
+  mask-image:radial-gradient(ellipse 52% 55% at 50% 50%,#000 70%,transparent 100%)}*/
 .logo-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;mix-blend-mode:lighten;display:block}
-.hero p{max-width:34rem;margin:1.2rem auto 0;color:var(--mute);font-size:1.12rem}*/
+.hero p{max-width:34rem;margin:1.2rem auto 0;color:var(--mute);font-size:1.12rem}
 .cta{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin-top:2rem}
 .btn{display:inline-block;text-decoration:none;font-weight:500;padding:.75rem 1.7rem;border-radius:999px;border:1px solid var(--gold);transition:background .2s,color .2s}
 .btn.solid{background:var(--gold-grad);color:var(--deep);border-color:transparent}
