@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avukat Gülseher Kepenek | Kayseri Barosu </title>
-<meta name="description" content="Av. Gülseher Kepenek, Kayseri Barosu. Kocasinan / Kayseri'deki ofisimizin iletişim bilgileri ve çalışma alanları.">
+<meta name="description" content="Av. Gülseher Kepenek, Kayseri Barosu. Kocasinan / Kayseri'deki ofisimin iletişim bilgileri ve çalışma alanlarım.">
 <meta name="theme-color" content="#04292b">
 <link rel="icon" href="banner.png">
 <meta property="og:title" content="Av. Gülseher Kepenek | Avukat · Kayseri">
@@ -27,7 +27,7 @@
   --gold-grad:linear-gradient(135deg,var(--gold-lo),var(--gold-hi) 45%,var(--gold) 70%,var(--gold-lo));
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:var(--sans);font-weight:300;font-size:1.05rem;line-height:1.7;color:var(--ivory);background:var(--deep);overflow-x:hidden}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
@@ -36,29 +36,34 @@ a{color:inherit}
 
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(3,26,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(212,173,85,.25)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
-.brand{font-family:var(--serif);font-weight:600;font-size:1.25rem;letter-spacing:.04em;text-decoration:none;color:var(--gold-hi)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:1rem}
+.brand{display:inline-block;text-align:center;line-height:1.3;font-family:var(--serif);font-weight:600;font-size:1.25rem;letter-spacing:.04em;text-decoration:none;color:var(--gold-hi)}
+.brand span{display:block}
+.brand span+span{border-top:1px solid var(--gold);margin-top:.2rem;padding-top:.2rem;font-size:.82em}
 nav{display:flex;gap:1.6rem;align-items:center}
-nav a{text-decoration:none;font-size:.95rem;color:var(--mute)}
+nav a{text-decoration:none;font-size:.95rem;color:var(--mute);white-space:nowrap}
 nav a:hover{color:var(--gold-hi)}
 nav .tel{color:var(--deep);background:var(--gold-grad);padding:.35rem 1rem;border-radius:999px;font-weight:500}
 nav .tel:hover{color:var(--deep);filter:brightness(1.1)}
 @media(max-width:720px){nav a:not(.tel){display:none}.brand{font-size:1.1rem}}
 
 /* hero: the logo is the memorable element */
- .hero{position:relative;text-align:center;padding:3.5rem 0 4.5rem;
+/* overflow:hidden: süs halkaları sayfayı mobilde genişletmesin */
+.hero{position:relative;overflow:hidden;text-align:center;padding:3.5rem 0 4.5rem;
   background:
     radial-gradient(ellipse 70% 60% at 50% 30%,var(--teal-2) 0%,transparent 70%),
-   radial-gradient(ellipse 50% 80% at 0% 100%,rgba(11,77,80,.7),transparent 70%),
-   radial-gradient(ellipse 50% 80% at 100% 100%,rgba(11,77,80,.7),transparent 70%),
-   var(--deep)}
+    radial-gradient(ellipse 50% 80% at 0% 100%,rgba(11,77,80,.7),transparent 70%),
+    radial-gradient(ellipse 50% 80% at 100% 100%,rgba(11,77,80,.7),transparent 70%),
+    var(--deep)}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;border:2px solid transparent;border-top-color:var(--gold-lo);opacity:.7;pointer-events:none}
 .hero::before{width:900px;height:900px;left:-560px;top:-330px;transform:rotate(-20deg)}
 .hero::after{width:700px;height:700px;right:-460px;bottom:-420px;transform:rotate(150deg)}
 .logo-frame{position:relative;width:min(560px,92%);aspect-ratio:1080/650;margin:0 auto;overflow:hidden}
 .logo-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;mix-blend-mode:lighten;display:block}
 .hero p{max-width:34rem;margin:1.2rem auto 0;color:var(--mute);font-size:1.12rem}
-.cta{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin-top:2rem}
+.cta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin-top:2rem}
+.shortcuts{margin-top:1.4rem}
+.shortcuts+.cta{margin-top:.9rem}
 .btn{display:inline-block;text-decoration:none;font-weight:500;padding:.75rem 1.7rem;border-radius:999px;border:1px solid var(--gold);transition:background .2s,color .2s}
 .btn.solid{background:var(--gold-grad);color:var(--deep);border-color:transparent}
 .btn.solid:hover{filter:brightness(1.1)}
@@ -85,10 +90,11 @@ h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.5vw,2.8rem);l
 .areas p{color:var(--mute);font-size:.98rem;line-height:1.6;margin-top:.2rem}
 @media(min-width:720px){.areas{grid-template-columns:1fr 1fr}}
 
-.contact{display:grid;gap:3rem;grid-template-columns:1fr}
+.contact{display:grid;gap:3rem;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.contact{grid-template-columns:1fr 1.1fr}}
 .info{list-style:none}
 .info li{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.4rem}
+.info li>div{min-width:0}
 .ico{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold-grad);display:grid;place-items:center}
 .ico svg{width:20px;height:20px;fill:var(--deep)}
 .info a{text-decoration:none;word-break:break-word}
@@ -96,7 +102,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.5vw,2.8rem);l
 .info small{display:block;color:var(--mute);font-size:.85rem}
 .map{width:100%;height:260px;border:1px solid rgba(212,173,85,.4);border-radius:6px;margin-top:.6rem;filter:grayscale(.3) contrast(.95)}
 
-form{display:grid;gap:1rem}
+form{display:grid;gap:1rem;align-content:start}
 label{font-size:.9rem;color:var(--mute)}
 input,textarea{width:100%;margin-top:.3rem;font:inherit;color:var(--ivory);background:rgba(255,255,255,.05);border:1px solid rgba(212,173,85,.35);border-radius:6px;padding:.7rem .9rem}
 textarea{min-height:140px;resize:vertical}
@@ -104,24 +110,22 @@ input:focus,textarea:focus{outline:2px solid var(--gold-hi);outline-offset:1px}
 form button{justify-self:start;cursor:pointer;font:inherit;font-weight:500;border:0}
 .note{font-size:.85rem;color:var(--mute)}
 
-footer{border-top:1px solid rgba(212,173,85,.25);padding:2rem 0 2.5rem;text-align:center;color:var(--mute);font-size:.88rem}
+footer{border-top:1px solid rgba(212,173,85,.25);padding:2rem 0 5.5rem;text-align:center;color:var(--mute);font-size:.88rem}
 footer p{max-width:60ch;margin:.4rem auto 0}
-.fab{position:fixed;right:1rem;bottom:1rem;z-index:30;width:54px;height:54px;border-radius:50%;background:#1faa59;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;width:54px;height:54px;border-radius:50%;background:#1faa59;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .fab svg{width:28px;height:28px;fill:#fff}
-
-
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top">Av.Gülseher Kepenek | Kayseri Barosu</a>
+    <a class="brand" href="#top"><span>Av. Gülseher Kepenek</span><span>Kayseri Barosu</span></a>
     <nav aria-label="Ana menü">
       <a href="#hakkinda">Hakkımda</a>
       <a href="#alanlar">Çalışma Alanlarım</a>
       <a href="#iletisim">İletişim</a>
-      <a class="tel" href="tel:+905071823313">☎ Ara</a>
+      <a class="tel" href="tel:+905071823313">☎&nbsp;Ara</a>
     </nav>
   </div>
 </header>
@@ -132,7 +136,11 @@ footer p{max-width:60ch;margin:.4rem auto 0}
       <h1 class="sr">Av. Gülseher Kepenek, Kayseri Avukat</h1>
       <div class="logo-frame"><img src="banner.png" alt="Gülseher Kepenek Avukat logosu" width="1080" height="650"></div>
       <p>Hukuki danışmanlık ve dava takibi
-        <br>Dosyanızı birlikte değerlendirmek için bizimle iletişime geçin.</p>
+        <br>Dosyanızı değerlendirmek için iletişime geçebilirsiniz.</p>
+      <div class="cta shortcuts">
+        <a class="btn line" href="#hakkinda">Hakkımda</a>
+        <a class="btn line" href="#iletisim">İletişim</a>
+      </div>
       <div class="cta">
         <a class="btn solid" href="tel:+905071823313"> +90 507 182 33 13</a>
         <a class="btn solid" href="#iletisim">Mesaj gönder</a>
@@ -146,27 +154,26 @@ footer p{max-width:60ch;margin:.4rem auto 0}
         <h2>Hakkımda</h2>
         <div class="rule"></div>
         <!-- BU METNİ AVUKATLA BİRLİKTE DÜZENLEYİN: eğitim, deneyim, ilgi alanları -->
-        <p> Hukukun üstünlüğü ve adalet ilkeleri doğrultusunda müvekkillerime nitelikli ve güvenilir hukuki danışmanlık hizmeti sunmaktayım. Kurucusu olduğum hukuk ofisinde, her somut uyuşmazlığı kendi özellikleri çerçevesinde değerlendirerek, etkin ve çözüm odaklı bir yaklaşım benimsiyorum.
-
-<p>Hukuki süreçlerin yalnızca mevzuat bilgisiyle değil; dikkat, özen ve güçlü iletişimle yürütülmesi gerektiğine inanıyorum. Bu anlayışla, müvekkillerimin hak ve menfaatlerini en iyi şekilde korumayı, sürecin her aşamasında şeffaf ve anlaşılır bilgilendirme yapmayı temel ilke ediniyorum.
-<p>Hukuk ofisimizde bireysel ve kurumsal müvekkillere yönelik olarak; dava takibi, hukuki danışmanlık ve sözleşme süreçlerinde profesyonel destek sağlanmaktadır. Her dosyada titizlikle çalışarak, hukuki sorunlara kalıcı ve etkili çözümler üretmek hedeflenmektedir.
-<p>Çalışma Anlayışımız;
-<br>Güven ve gizlilik,
-<br>Etkin iletişim,
-<br>Güncel mevzuata hâkimiyet,
-<br>Çözüm odaklı yaklaşım, 
-<br>Zamanında ve özenli hukuki hizmet sunmaktır. </div>
+        <p>Hukukun üstünlüğü ve adalet ilkeleri doğrultusunda müvekkillerime nitelikli ve güvenilir hukuki danışmanlık hizmeti sunuyorum. Kurucusu olduğum hukuk ofisinde, her somut uyuşmazlığı kendi özellikleri çerçevesinde değerlendirerek etkin ve çözüm odaklı bir yaklaşım benimsiyorum.</p>
+        <p>Hukuki süreçlerin yalnızca mevzuat bilgisiyle değil; dikkat, özen ve güçlü iletişimle yürütülmesi gerektiğine inanıyorum. Bu anlayışla müvekkillerimin hak ve menfaatlerini en iyi şekilde korumayı, sürecin her aşamasında şeffaf ve anlaşılır bilgilendirme yapmayı temel ilke ediniyorum.</p>
+        <p>Hukuk ofisimde bireysel ve kurumsal müvekkillere dava takibi, hukuki danışmanlık ve sözleşme süreçlerinde profesyonel destek sağlıyorum. Her dosyada titizlikle çalışarak hukuki sorunlara kalıcı ve etkili çözümler üretmeyi hedefliyorum.</p>
+        <p>Çalışma Anlayışım;
+          <br>Güven ve gizlilik,
+          <br>Etkin iletişim,
+          <br>Güncel mevzuata hâkimiyet,
+          <br>Çözüm odaklı yaklaşım,
+          <br>Zamanında ve özenli hukuki hizmet sunmaktır.</p>
+      </div>
       <dl class="facts">
         <dt>Baro</dt><dd>Kayseri Barosu</dd>
-        <dt>Ofis</dt><dd>Garanti Plaza, Kocasinan / Kayseri (Navigasyon için harita, sayfanın sonundadır) </dd>
-      
+        <dt>Ofis</dt><dd>Garanti Plaza, Kocasinan / Kayseri (Navigasyon için harita, sayfanın sonundadır)</dd>
       </dl>
     </div>
   </section>
 
   <section id="alanlar" class="alt">
     <div class="wrap">
-      <h2>Çalışma Alanları</h2>
+      <h2>Çalışma Alanlarım</h2>
       <div class="rule"></div>
       <!-- ALANLARI AVUKATIN GERÇEK ÇALIŞMA ALANLARINA GÖRE DEĞİŞTİRİN -->
       <ul class="areas">
